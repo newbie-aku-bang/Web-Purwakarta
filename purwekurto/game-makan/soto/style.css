@@ -1,0 +1,245 @@
+/* =========================
+   RESET & BASIC
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+}
+
+
+#all {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#game-root {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gameContainer {
+    width: 100%;
+    max-width: 1350px;
+    height: 100%;
+    position: relative;
+    transform-origin: center center;
+    padding: 0 1rem;
+}
+
+
+#bg-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+#bg-wrapper .bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+
+.draggable {
+    position: absolute;
+    cursor: grab;
+    user-select: none;
+    z-index: 15;
+    transition: transform 0.2s ease, top 0.2s ease, left 0.2s ease;
+}
+
+.draggable:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+    z-index: 20;
+}
+
+
+#daging        {  top:52%; left: 15%; width: clamp(60px, 15%, 200px); }
+#kentang       { top: 41%; left: 16%; width: clamp(40px, 10%, 140px); }
+#tomat         { top: 40%; left: 31%; width: clamp(50px, 12%, 150px); }
+#jeruk         { top: 36%; left: 28%; width: clamp(40px, 10%, 120px); }
+#emping        {  top: 58%; left: 35%;  width: clamp(50px, 12%, 150px); }
+#bawang        { top: 39%; left: 21%; width: clamp(40px, 10%, 140px); }
+
+
+.slot.mangkok-slot,
+#hasil-final,
+#centong {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.slot.mangkok-slot { 
+    top: 50%; 
+    transform: translate(-50%, -50%); 
+    border-radius: 50%; 
+    background: rgba(0,0,0,0.05); 
+    border: 2px dashed rgba(255,255,255,0.3); 
+    z-index: 8;
+    width: clamp(160px, 20vw, 280px);
+    height: clamp(160px, 20vw, 280px);
+}
+
+#hasil-final { 
+    top: 50%; 
+    transform: translate(-50%, -50%); 
+    z-index: 30; 
+    display: none;
+    width: clamp(200px, 25vw, 350px);
+    height: auto;
+}
+
+#centong {
+    display: none;
+    z-index: 35;
+    cursor: grab;
+    transition: transform 0.3s ease;
+}
+
+#centong:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+
+.hud { 
+    position: absolute; 
+    left: 2%; 
+    top: 2%; 
+    padding: 0.6rem 1rem; 
+    background: rgba(0,0,0,0.8); 
+    color: white; 
+    border-radius: 8px; 
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    font-weight: 500; 
+    z-index: 40; 
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255,255,255,0.2);
+    min-width: 80px;
+}
+
+#hud-bahan {
+    position: absolute;
+    top: 8%;
+    left: 2%;
+    padding: 0.6rem 1rem;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    border-radius: 8px;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    font-weight: 500;
+    z-index: 40;
+    min-width: 120px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: opacity 0.3s ease;
+}
+
+#hud-bahan.fade { opacity: 0; }
+
+.start-btn { 
+    position: absolute; 
+    left: 2%; 
+    bottom: 2%; 
+    padding: 0.8rem 1.2rem; 
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-weight: 600; 
+    border: none; 
+    border-radius: 10px; 
+    background: linear-gradient(135deg, #4CAF50, #45a049); 
+    color: white; 
+    cursor: pointer; 
+    z-index: 40; 
+    box-shadow: 0 4px 15px rgba(76,175,80,0.3); 
+    transition: all 0.3s ease; 
+    min-height: 44px;
+    min-width: 100px;
+}
+
+.start-btn:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 20px rgba(76,175,80,0.4);
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.highlight-bahan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  animation: shake 0.6s infinite;
+}
+
+.highlight-bahan {
+  filter: drop-shadow(0 0 10px yellow);
+}
+
+#rotate-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  color: white;
+  font-size: 2rem;
+  display: none; 
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 9999;
+  font-weight: bold;
+  flex-direction: column;
+}
+
+
+/* iPad Pro ~ 4:3 */
+@media (min-aspect-ratio: 133/100) and (max-aspect-ratio: 134/100) {
+  #daging        { top:56%; left: 15%; }
+  #kentang       { top: 45%; left: 3%; }
+  #tomat         { top: 46%; left: 25%; }
+  #jeruk         { top: 42%; left: 22%; }
+  #emping        { top: 60%; left: 35%; }
+  #bawang        { top: 43%; left: 10%; }
+}
+
+/* HP panjang (19.5:9) */
+@media (min-aspect-ratio: 19/9) {
+  #daging        { top: 50%; left: 20%; }
+  #kentang       { top: 43%; left: 17%;width: clamp(40px, 8%, 135px); }
+  #tomat         { top: 40%; left: 31%; }
+  #jeruk         { top: 35%; left: 29%; }
+  #emping        { top: 55%; left: 35%; }
+  #bawang        { top: 39%; left: 21%; }
+}
+
+
